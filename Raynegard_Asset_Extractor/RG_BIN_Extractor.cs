@@ -83,21 +83,20 @@ namespace Raynegard_Asset_Extractor
                     using (var ms = new MemoryStream(data_bytes))
                     using (var reader = new StreamReader(ms, Encoding.ASCII))
                     {
+                        reader.ReadLine(); // skip count header
                         string line;
                         while ((line = reader.ReadLine()) != null)
-                        {
-                            // Process each line here
                             file_names.Add(line);
-                        }
                     }
-                    files_data.Add(new RG_FileData("BIN_Directory_File", data_bytes));
+                    //files_data.Add(new RG_FileData("BIN_Directory_File", data_bytes));
                     continue;
                 }
                 if (Contains_NameFile && i < file_names.Count)
                 {
-                    files_data.Add(new RG_FileData(file_names[i] + "", data_bytes));
+                    files_data.Add(new RG_FileData(file_names[i], data_bytes));
                     continue;
                 }
+                Console.Error.WriteLine($"Warning: no name for file index {i}, using numeric fallback");
                 files_data.Add(new RG_FileData(i + "", data_bytes));
             }
             return files_data;
